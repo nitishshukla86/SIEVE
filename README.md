@@ -1,4 +1,5 @@
 # SIEVE: Preserving Cross-Image Evidence via Depth-Aware Token Compression
+<div align="center">
 <div>
   <a href="https://nitishshukla86.github.io/">Nitish Shukla</a><sup>1</sup>&emsp;
   <a href="https://surgan12.github.io/">Surgan Jandial*</a><sup>2</sup>&emsp;
@@ -9,25 +10,21 @@
     <sup><b>1</b></sup> Michigan State University&emsp; <sup><b>2</b></sup> DatologyAI&emsp; <sup><b>3</b></sup> Carnegie Mellon University<br>
 </div>
 
-<!-- SIEVE is a training-free method that compresses the visual tokens of a multi-image prompt to a fixed
-budget. It pools each image before the decoder, then reduces the tokens in attention-scored stages
-inside the decoder, giving every image an equal share and merging each removed token into its most
-similar survivor from the same image. The number of stages follows the image count,
-S(N) = clip(N, 2, 4), and a closed-form schedule makes the depth-averaged token count meet the budget. -->
-
 [![Paper](https://img.shields.io/badge/Paper-arXiv%202611.00351-b31b1b?logo=arxiv&logoColor=white)](https://arxiv.org/abs/2611.00351)
 [![Project page](https://img.shields.io/badge/Project-Page-2a78d6?logo=githubpages&logoColor=white)](https://nitishshukla86.github.io/SIEVE/)
+</div>
 
 <img src="figures/teaser.png" width="100%">
 
-**Overview of SIEVE.**(a, upper)** Attention to queried objects (solid) versus same-area central boxes (dotted) on COCO~\cite{Lin_2014}; query-relevant attention concentrates in later decoder layers across backbones.
-**(a, lower)** Queried-image share of global top-$10\%$ tokens (solid) and cross-question overlap (dashed) across decoder depth, motivating per-image allocation and deferred selection.
-**(b)** Component contributions at a $6.25\%$ budget, averaged over five benchmarks; progressive merging adds $2.27$ points.
-**(c)** At a $12.5\%$ budget, \method leads on five multi-image benchmarks.
-**(d)** \method progressively selects equal per-image quotas and merges discarded tokens within each image. Colors denote the absorbing tokens.
+**Overview of SIEVE.** **(a, upper)** Attention to queried objects (solid) versus same-area central boxes (dotted) on COCO; query-relevant attention concentrates in later decoder layers across backbones.
+**(a, lower)** Queried-image share of global top-10% tokens (solid) and cross-question overlap (dashed) across decoder depth, motivating per-image allocation and deferred selection.
+**(b)** Component contributions at a 6.25% budget, averaged over five benchmarks; progressive merging adds 2.27 points.
+**(c)** At a 12.5% budget, SIEVE leads on five multi-image benchmarks.
+**(d)** SIEVE progressively selects equal per-image quotas and merges discarded tokens within each image. Colors denote the absorbing tokens.
 
 <details>
-<summary>Click here to read <strong>Abstract 📝</strong> ↘</summary>
+<summary>Click here to read <strong>Abstract 📝</strong></summary>
+
 Multi-image vision-language models (VLMs) incur substantial computational costs when processing long visual sequences. Compressing these sequences must preserve complementary evidence across images and keep tokens from different images separate. Global selection can underrepresent question-relevant images, and pruning in early decoder layers risks removing relevant content before sufficient multimodal processing, yet existing methods spend most of the budget on these early layers. We propose SIEVE, a training-free, single-pass framework that jointly allocates visual tokens across images and decoder depth. SIEVE first pools each image
 into a compact spatial grid to reduce early processing cost. It then progressively selects representatives using prompt attention under equal per-image quotas and
 aggregates unselected tokens into similar representatives from the same image. These operations keep every image represented and its tokens separate from other images,
